@@ -139,7 +139,7 @@
     <ol class="how">
       <li data-n="1"><b>Elige una obra</b> y toca «Pujar».</li>
       <li data-n="2"><b>Ofrece al menos $250 más</b> que la puja actual. No necesitas crear cuenta.</li>
-      <li data-n="3"><b>Si alguien te supera</b>, te avisamos por WhatsApp y correo para que puedas volver a pujar.</li>
+      <li data-n="3"><b>Si alguien te supera</b>, te avisamos por correo para que puedas volver a pujar. Si no lo ves, revisa tu carpeta de spam o promociones.</li>
       <li data-n="4"><b>Al cierre</b>, la puja más alta gana y te contactamos para el pago y la entrega.</li>
     </ol>
   </section>
@@ -194,10 +194,10 @@
     <input id="fNombre" type="text" autocomplete="name" required maxlength="80">
     <label for="fEmail">Correo</label>
     <input id="fEmail" type="email" autocomplete="email" required maxlength="120">
-    <label for="fTel">Celular con WhatsApp (10 dígitos)</label>
+    <label for="fTel">Celular (10 dígitos)</label>
     <input id="fTel" type="tel" autocomplete="tel" required maxlength="20">
-    <p class="note">Te avisamos por WhatsApp y correo si alguien supera tu puja. Solo se publica tu nombre de pila y la inicial de tu apellido.</p>
-    <label class="check"><input id="fOk" type="checkbox" required> <span>He leído y acepto el <a href="reglamento/" target="_blank" rel="noopener">Reglamento de la Subasta</a> y el <a href="privacidad/" target="_blank" rel="noopener">Aviso de Privacidad</a>, y declaro ser mayor de 18 años. Acepto recibir por WhatsApp y correo los avisos de esta subasta. Entiendo que mi puja es un compromiso de compra y que, si gano, tendré 48 horas para pagar.</span></label>
+    <p class="note">Te avisamos por correo si alguien supera tu puja (revisa también spam o promociones). Solo se publica tu nombre de pila y la inicial de tu apellido.</p>
+    <label class="check"><input id="fOk" type="checkbox" required> <span>He leído y acepto el <a href="reglamento/" target="_blank" rel="noopener">Reglamento de la Subasta</a> y el <a href="privacidad/" target="_blank" rel="noopener">Aviso de Privacidad</a>, y declaro ser mayor de 18 años. Acepto recibir por correo los avisos de esta subasta y, si gano, que me contacten por WhatsApp o teléfono. Entiendo que mi puja es un compromiso de compra y que, si gano, tendré 48 horas para pagar.</span></label>
     <p class="note">Al confirmar, tu nombre completo y esta aceptación quedan registrados como tu firma electrónica del Reglamento (versión 1.0).</p>
     </div>
     <div class="msg" id="fMsg" role="status"></div>
@@ -409,7 +409,7 @@ $('#form').addEventListener('submit', async ev => {
     estado = await rpc('pujar', {p_lote:loteActivo, p_monto:monto, p_nombre:nombre, p_email:email, p_telefono:tel, p_reglamento:REGLAMENTO});
     try{ Object.assign(guardado, {nombre, email, tel, firmo:REGLAMENTO}); localStorage.setItem('artemisa-postor', JSON.stringify(guardado)); }catch(e){}
     pintar();
-    msg.className = 'msg ok'; msg.textContent = `¡Listo! Vas ganando con ${pesos(monto)}. Te avisaremos por WhatsApp si alguien te supera.`;
+    msg.className = 'msg ok'; msg.textContent = `¡Listo! Vas ganando con ${pesos(monto)}. Te avisaremos por correo si alguien te supera; si no lo ves, revisa spam o promociones.`;
     setTimeout(() => $('#dlg').open && $('#dlg').close(), 2600);
   }catch(e){
     msg.className = 'msg err'; msg.textContent = e.message; $('#fSend').disabled = false;
