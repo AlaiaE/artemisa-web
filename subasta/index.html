@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Subasta en línea · Artemisa</title>
-<meta name="description" content="Subasta benéfica de arte a favor de los ajolotes de Axolotitlán. Del 15 al 29 de diciembre de 2026.">
+<meta name="description" content="Subasta benéfica de arte a favor de los ajolotes de Axolotitlán. Del 9 al 29 de diciembre de 2026.">
 <link rel="icon" href="../media/icono/favicon.ico">
 <link rel="apple-touch-icon" href="../media/icono/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -133,7 +133,7 @@
     <p class="lede">Doce piezas únicas, enmarcadas y listas para colgarse. Todo lo recaudado se destina a los ajolotes del Museo del Axolote Axolotitlán.</p>
     <div class="status">
       <div><div class="k" id="estadoK">Cierra en</div><div class="v" id="reloj">—</div></div>
-      <div><div class="k">Fechas</div><div class="v" style="font-size:17px">15 – 29 de diciembre de 2026</div></div>
+      <div><div class="k">Fechas</div><div class="v" style="font-size:17px">9 – 29 de diciembre de 2026</div></div>
       <div class="pill" id="pill">Cargando…</div>
     </div>
     <ol class="how">
@@ -156,7 +156,7 @@
     <h3>Reglas de la subasta</h3>
     <p>Resumen. Lee el <a href="reglamento/">Reglamento completo</a>; para pujar hay que aceptarlo.</p>
     <ul>
-      <li>La subasta abre el 15 de diciembre de 2026 a las 00:00 y cierra el 29 de diciembre de 2026 a las 11:59 p.m., hora de la Ciudad de México.</li>
+      <li>La subasta abre el 9 de diciembre de 2026 a las 00:00 y cierra el 29 de diciembre de 2026 a las 11:59 p.m., hora de la Ciudad de México.</li>
       <li>La primera puja debe ser al menos el precio base. Cada puja siguiente debe superar la anterior por $250 o más. Si dos personas ofrecen lo mismo, gana quien pujó primero.</li>
       <li>Cada puja es un compromiso de compra. Quien gane tendrá 48 horas para pagar; si no lo hace, la obra se ofrece a la siguiente puja más alta.</li>
       <li>Te contactaremos al correo y celular que registres. En la página solo se muestra tu nombre de pila y la inicial de tu apellido.</li>
@@ -244,7 +244,7 @@ async function rpc(fn, args){
   if (DEMO) return demoRpc(fn, args);
   if (SIN_CONFIG){   // todavía sin base de datos: muestra las obras con su precio base y «Próximamente»
     if (fn === 'pujar') throw new Error('La subasta todavía no abre.');
-    return { ahora:new Date().toISOString(), apertura:'2026-12-15T06:00:00Z', cierre:'2026-12-30T05:59:59Z', incremento:250,
+    return { ahora:new Date().toISOString(), apertura:'2026-12-09T06:00:00Z', cierre:'2026-12-30T05:59:59Z', incremento:250,
       lotes:Object.keys(BASES).sort().map(id=>({id, titulo:OBRAS[id].t, precio_base:BASES[id], puja_alta:null, lider:null, num_pujas:0})) };
   }
   const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
@@ -314,7 +314,7 @@ function pintar(){
     card.querySelector('.who').textContent = hay ? `${l.lider} · ${l.num_pujas} ${l.num_pujas === 1 ? 'puja' : 'pujas'}` : 'Aún sin pujas';
     const b = card.querySelector('.row button');
     b.disabled = f !== 'abierta';
-    b.textContent = f === 'antes' ? 'Abre el 15 dic' : f === 'cerrada' ? 'Cerrada' : 'Pujar';
+    b.textContent = f === 'antes' ? 'Abre el 9 dic' : f === 'cerrada' ? 'Cerrada' : 'Pujar';
     if (previos[l.id] != null && previos[l.id] !== l.puja_alta){ card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); }
     previos[l.id] = l.puja_alta;
   }
