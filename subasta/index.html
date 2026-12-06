@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subasta en línea · Artemisa</title>
+<meta name="description" content="Subasta benéfica de arte a favor de los ajolotes de Axolotitlán. Del 15 al 29 de diciembre de 2026.">
+<link rel="icon" href="../media/icono/favicon.ico">
+<link rel="apple-touch-icon" href="../media/icono/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEEAE0; --paper-raised:#F6F3EA; --ink:#232220; --graphite:#5B584F; --graphite-soft:#8B8677;
+    --line:#D9D1BE; --teal:#2C6A63; --teal-soft:#D6E4E1; --sienna:#B14F2A; --sienna-soft:#EBD3C2; --sienna-ink:#5C2A16;
+    --ok:#2C6A63; --err:#A3361A;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --paper:#1B1A16; --paper-raised:#242219; --ink:#ECE6D8; --graphite:#B3AC9B; --graphite-soft:#847E6D;
+      --line:#3A362B; --teal:#7FCBBE; --teal-soft:#20332F; --sienna:#E2894F; --sienna-soft:#3C2A1B; --sienna-ink:#F4D9C2;
+      --ok:#7FCBBE; --err:#F08A6A; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 'Public Sans',system-ui,sans-serif}
+  a{color:var(--teal)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  header.top{border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font:700 22px/1 'Fraunces',serif;color:var(--ink);text-decoration:none;letter-spacing:.01em}
+  .back{font-size:14px;color:var(--graphite);text-decoration:none}
+  .back:hover{color:var(--ink)}
+
+  .hero{padding:48px 0 28px}
+  .eyebrow{font:500 italic 17px/1 'Fraunces',serif;color:var(--sienna);margin:0 0 10px}
+  h1{font:700 clamp(34px,6vw,56px)/1.05 'Fraunces',serif;margin:0 0 14px;letter-spacing:-.01em}
+  .lede{max-width:640px;color:var(--graphite);font-size:17px;margin:0 0 24px}
+  .status{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline;padding:16px 20px;background:var(--paper-raised);
+    border:1px solid var(--line);border-radius:14px}
+  .status .k{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--graphite-soft)}
+  .status .v{font:600 22px/1.2 'Fraunces',serif;font-variant-numeric:tabular-nums}
+  .status .pill{margin-left:auto;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--teal-soft);color:var(--teal)}
+  .status .pill.off{background:var(--sienna-soft);color:var(--sienna-ink)}
+
+  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0 8px;padding:0;list-style:none}
+  .how li{font-size:14px;color:var(--graphite);padding-left:30px;position:relative}
+  .how li b{color:var(--ink);font-weight:600}
+  .how li::before{content:attr(data-n);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;
+    background:var(--ink);color:var(--paper);font:600 12px/22px 'Public Sans';text-align:center}
+
+  h2{font:700 26px/1.2 'Fraunces',serif;margin:36px 0 6px}
+  .sub{color:var(--graphite);margin:0 0 18px;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;margin-bottom:24px}
+  .lot{background:var(--paper-raised);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:20px}
+  .lot:target{outline:3px solid var(--sienna)}
+  .lot .img{aspect-ratio:4/3;background:var(--line);overflow:hidden}
+  .lot .img{display:block;cursor:zoom-in}
+  .lot h3{cursor:pointer}
+  #ver{width:min(820px,calc(100vw - 24px))}
+  #ver img{width:100%;max-height:55vh;object-fit:contain;background:#111;display:block;border-radius:18px 18px 0 0}
+  #ver .dlg{padding-top:18px}
+  #ver .frase{font:500 italic 19px/1.4 'Fraunces',serif;color:var(--sienna);margin:6px 0 10px}
+  #ver .desc{color:var(--graphite);margin:0 0 6px;font-size:15px}
+  #ver .row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+  #ver .cerrar{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer}
+  .old-frase{font:500 italic 16px/1.4 'Fraunces',serif;color:var(--sienna);margin:4px 0 0}
+  .lot details{font-size:14px;color:var(--graphite)}
+  .lot summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:13px;list-style:none}
+  .lot summary::-webkit-details-marker{display:none}
+  .lot details[open] summary{margin-bottom:4px}
+  .lot .desc{margin:0}
+  .lot .img img{width:100%;height:100%;object-fit:cover;display:block}
+  .lot .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .lot .num{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--graphite-soft)}
+  .lot h3{font:700 21px/1.2 'Fraunces',serif;margin:0}
+  .lot .meta{font-size:13px;color:var(--graphite)}
+  .lot .row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+  .lot .lbl{font-size:12px;color:var(--graphite-soft)}
+  .lot .amt{font:700 24px/1.1 'Fraunces',serif;font-variant-numeric:tabular-nums}
+  .lot .who{font-size:13px;color:var(--graphite)}
+  .lot.flash{animation:flash 1.2s ease}
+  @keyframes flash{0%{box-shadow:0 0 0 4px var(--sienna)}100%{box-shadow:0 0 0 0 transparent}}
+
+  .btn{appearance:none;border:0;border-radius:99px;padding:11px 18px;font:600 15px/1 'Public Sans';cursor:pointer;
+    background:var(--sienna);color:#fff;white-space:nowrap}
+  .btn:hover{filter:brightness(1.07)}
+  .btn:disabled{background:var(--line);color:var(--graphite-soft);cursor:not-allowed;filter:none}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+
+  .fine{font-size:13px;color:var(--graphite);border-top:1px solid var(--line);padding:24px 0 48px;margin-top:20px}
+  .fine h3{font:700 18px/1.2 'Fraunces',serif;margin:0 0 8px;color:var(--ink)}
+  .fine ul{margin:0;padding-left:18px}
+  .fine li{margin:4px 0}
+
+  dialog{border:0;border-radius:18px;padding:0;width:min(460px,calc(100vw - 24px));background:var(--paper-raised);color:var(--ink);
+    box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  dialog::backdrop{background:rgba(20,18,14,.55)}
+  .dlg{padding:22px 22px 20px}
+  .dlg h3{font:700 22px/1.2 'Fraunces',serif;margin:0 0 4px}
+  .dlg .cur{font-size:14px;color:var(--graphite);margin:0 0 16px}
+  label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+  input[type=text],input[type=email],input[type=tel],input[type=number]{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);
+    background:var(--paper);color:var(--ink);font:400 16px 'Public Sans'}
+  input:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .money{position:relative}
+  .money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--graphite)}
+  .money input{padding-left:26px;font-weight:600;font-variant-numeric:tabular-nums}
+  .quick{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .quick button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:6px 10px;font:500 13px 'Public Sans';cursor:pointer}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;color:var(--graphite);margin-top:16px}
+  .check input{margin-top:3px}
+  .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+  .msg{font-size:14px;margin-top:12px;min-height:1.2em}
+  .msg.err{color:var(--err)} .msg.ok{color:var(--ok)}
+  .note{font-size:12px;color:var(--graphite-soft);margin-top:6px}
+  .yo{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
+  .yo button{border:0;background:none;color:var(--teal);text-decoration:underline;font:500 13px 'Public Sans';cursor:pointer;padding:0}
+  .demo{background:var(--sienna-soft);color:var(--sienna-ink);font-size:13px;text-align:center;padding:8px 12px}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden>Vista previa con datos de ejemplo: las pujas no se guardan.</div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">Artemisa</a>
+  <a class="back" href="../#obras">← Volver al sitio</a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">subasta benéfica en línea</p>
+    <h1>Puja por una obra,<br>alimenta a un ajolote.</h1>
+    <p class="lede">Once piezas únicas, enmarcadas y listas para colgarse. Todo lo recaudado se destina a los ajolotes del Museo del Axolote Axolotitlán.</p>
+    <div class="status">
+      <div><div class="k" id="estadoK">Cierra en</div><div class="v" id="reloj">—</div></div>
+      <div><div class="k">Fechas</div><div class="v" style="font-size:17px">15 – 29 de diciembre de 2026</div></div>
+      <div class="pill" id="pill">Cargando…</div>
+    </div>
+    <ol class="how">
+      <li data-n="1"><b>Elige una obra</b> y toca «Pujar».</li>
+      <li data-n="2"><b>Ofrece al menos $250 más</b> que la puja actual. No necesitas crear cuenta.</li>
+      <li data-n="3"><b>Si alguien te supera</b>, te avisamos por WhatsApp y correo para que puedas volver a pujar.</li>
+      <li data-n="4"><b>Al cierre</b>, la puja más alta gana y te contactamos para el pago y la entrega.</li>
+    </ol>
+  </section>
+
+  <h2>Obras reimaginadas</h2>
+  <p class="sub">Nacidas del taller de arte de la Casa de Cultura Jaime Sabines.</p>
+  <div class="grid" id="gridTaller"></div>
+
+  <h2>Obras independientes</h2>
+  <p class="sub">Obra personal de Alaia Esteban; lo recaudado también va a los ajolotes.</p>
+  <div class="grid" id="gridIndep"></div>
+
+  <section class="fine">
+    <h3>Reglas de la subasta</h3>
+    <p>Resumen. Lee el <a href="reglamento/">Reglamento completo</a>; para pujar hay que aceptarlo.</p>
+    <ul>
+      <li>La subasta abre el 15 de diciembre de 2026 a las 00:00 y cierra el 29 de diciembre de 2026 a las 11:59 p.m., hora de la Ciudad de México.</li>
+      <li>La primera puja debe ser al menos el precio base. Cada puja siguiente debe superar la anterior por $250 o más. Si dos personas ofrecen lo mismo, gana quien pujó primero.</li>
+      <li>Cada puja es un compromiso de compra. Quien gane tendrá 48 horas para pagar; si no lo hace, la obra se ofrece a la siguiente puja más alta.</li>
+      <li>Te contactaremos al correo y celular que registres. En la página solo se muestra tu nombre de pila y la inicial de tu apellido.</li>
+      <li>Usamos tus datos únicamente para esta subasta (ver el <a href="privacidad/">Aviso de Privacidad</a>).</li>
+      <li>Precios en pesos mexicanos (MXN). Cada obra es única y se entrega enmarcada.</li>
+    </ul>
+  </section>
+</main>
+
+<dialog id="ver">
+  <button type="button" class="cerrar" aria-label="Cerrar" onclick="this.closest('dialog').close()">✕</button>
+  <img id="vImg" alt="">
+  <div class="dlg">
+    <div class="num" id="vNum" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--graphite-soft)"></div>
+    <h3 id="vTit"></h3>
+    <div id="vMeta" style="font-size:13px;color:var(--graphite)"></div>
+    <p class="frase" id="vFrase"></p>
+    <p class="desc" id="vDesc"></p>
+    <div class="row"><div><div class="lbl" id="vLbl" style="font-size:12px;color:var(--graphite-soft)"></div><div id="vAmt" style="font:700 24px/1.1 'Fraunces',serif"></div></div>
+      <button class="btn" type="button" id="vPujar">Pujar</button></div>
+  </div>
+</dialog>
+
+<dialog id="dlg">
+  <form class="dlg" id="form" method="dialog" novalidate>
+    <h3 id="fTitulo">Obra</h3>
+    <p class="cur" id="fActual"></p>
+    <label for="fMonto">Tu puja</label>
+    <div class="money"><span>$</span><input id="fMonto" type="number" inputmode="numeric" step="50" required></div>
+    <div class="quick" id="quick"></div>
+    <div class="yo" id="yo" hidden>Pujas como <b id="yoNombre"></b> · <span id="yoEmail"></span><br>
+      <span class="note">Ya aceptaste el Reglamento (v1.0).</span> <button type="button" id="yoCambiar">No soy yo</button></div>
+    <div id="datos">
+    <label for="fNombre">Nombre completo</label>
+    <input id="fNombre" type="text" autocomplete="name" required maxlength="80">
+    <label for="fEmail">Correo</label>
+    <input id="fEmail" type="email" autocomplete="email" required maxlength="120">
+    <label for="fTel">Celular con WhatsApp (10 dígitos)</label>
+    <input id="fTel" type="tel" autocomplete="tel" required maxlength="20">
+    <p class="note">Te avisamos por WhatsApp y correo si alguien supera tu puja. Solo se publica tu nombre de pila y la inicial de tu apellido.</p>
+    <label class="check"><input id="fOk" type="checkbox" required> <span>He leído y acepto el <a href="reglamento/" target="_blank" rel="noopener">Reglamento de la Subasta</a> y el <a href="privacidad/" target="_blank" rel="noopener">Aviso de Privacidad</a>, y declaro ser mayor de 18 años. Acepto recibir por WhatsApp y correo los avisos de esta subasta. Entiendo que mi puja es un compromiso de compra y que, si gano, tendré 48 horas para pagar.</span></label>
+    <p class="note">Al confirmar, tu nombre completo y esta aceptación quedan registrados como tu firma electrónica del Reglamento (versión 1.0).</p>
+    </div>
+    <div class="msg" id="fMsg" role="status"></div>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="fCancel">Cancelar</button>
+      <button type="submit" class="btn" id="fSend">Confirmar puja</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+/* ====== CONFIGURACIÓN: pega aquí los datos de tu proyecto de Supabase ======
+   Supabase > Project Settings > API: "Project URL" y la clave "anon public".
+   (La clave anon es pública por diseño; NUNCA pongas aquí la service_role.) */
+const SUPABASE_URL  = 'PEGA_AQUI_TU_PROJECT_URL';
+const SUPABASE_ANON = 'PEGA_AQUI_TU_ANON_KEY';
+/* ========================================================================== */
+
+const TEXTOS = {"01": {"f": "El depredador que el mar nunca se atrevió a inventar.", "d": "Cabeza de jaguar, cuerpo de tiburón y un rugido que parece salirse del papel. Alaia Esteban fusionó a los dos cazadores más temidos de la tierra y del agua en un solo animal, trazado a grafito con paciencia de anatomista: cada mancha del pelaje, cada colmillo, cada branquia. Es una pieza en blanco y negro de presencia imponente, que domina cualquier pared donde se cuelgue. Para quien busca una obra con carácter y no le teme a la mirada de una fiera."}, "02": {"f": "Mitad gallo de pelea, mitad pez dorado: toda la elegancia de los dos.", "d": "Una cresta carmesí que arde como fuego y, en el mismo trazo, un cuerpo de escamas doradas que se deshace en aletas de seda. Don Gallo es la acuarela más luminosa de la colección: transparente, delicada y llena de color, pintada sobre papel 100 % algodón. Mira de frente con su ojo ámbar, orgulloso como todo gallo y sereno como todo pez. Una obra para iluminar una sala, un comedor o un estudio, y para arrancar una sonrisa a quien la mire."}, "03": {"f": "Seis conejos alados cruzan un cielo azul de una sola pieza.", "d": "En una franja larga de cianotipia, la técnica del siglo XIX que tiñe el papel con la luz del sol, seis conejos con alas avanzan en fila, como los cuadros de una película. Son blancos sobre un azul profundo, casi nocturno, con toques de grafito. Ángeles nace de un dibujo de Sara, alumna de las clases de Alaia, y conserva la ternura de su idea original. Su formato horizontal la hace ideal sobre una cabecera, un sofá o a lo largo de un pasillo."}, "04": {"f": "Un conejo que decidió no volver a tocar el suelo.", "d": "El salto se vuelve vuelo: un conejo con alas de ave se lanza a través de un cielo de cianotipia, rodeado por un marco de filigranas recortadas y bordadas con hilo de algodón. Cada puntada, cada estrella cosida y cada orilla recortada hacen de esta obra una pieza de taller en el sentido más noble: hecha despacio y con las manos. También nace de un dibujo de Sara y es la hermana mayor de Ángeles: juntas cuentan la misma historia; separadas, cada una brilla sola."}, "05": {"f": "Mitad vaca, mitad ajolote: el animal más mexicano que nunca existió.", "d": "Con la cabeza y las branquias de un ajolote y el cuerpo robusto de una vaca, El Vajolote camina sobre el papel como si siempre hubiera estado ahí. Está dibujado a grafito con detalle escultórico y atravesado por tiras de seda rosa y verde, tejidas en el papel como si fuera tela. Es la obra que mejor resume la causa de esta subasta: un ajolote convertido en arte para ayudar a los ajolotes reales. Nace de un dibujo de Herminio."}, "06": {"f": "El mejor amigo del hombre, con una sonrisa que no vas a olvidar.", "d": "Un perro de mirada dulce y orejas caídas, dibujado a grafito con un realismo casi fotográfico, abre una boca imposible: una franja negra erizada de colmillos que parte la imagen en dos. Muerdo juega con lo tierno y lo inquietante a la vez, y por eso atrapa la vista de inmediato. Nace de la imaginación de Johnatan y es la pieza más audaz de la colección. Para coleccionistas con sentido del humor y gusto por lo inesperado."}, "07": {"f": "Un sello rojo para la mujer que se atreve a ser algo más.", "d": "Una página escrita a mano repite en inglés el monólogo de la «cool girl»: todo lo que una mujer finge para ser deseada. Encima, un grabado en linóleo impreso en rojo cae como un sello y cubre las palabras hasta volverlas casi ilegibles. Adulterio no es una historia de amor: es una obra antirromántica sobre la marca que se le pone a una mujer cada vez que se atreve a ser algo más que lo que un hombre espera de ella. Una obra para quien colecciona ideas, no solo imágenes."}, "08": {"f": "Dos serpientes, una boca abierta y una advertencia que no admite réplica.", "d": "Doce hojas de cianotipia se unen como un mosaico para formar una sola escena: dos serpientes se enfrentan con la lengua bífida al aire, mientras un rostro de perfil, con la boca abierta, las espera. El azul de Prusia y los blancos lechosos de la cianotipia le dan un aire de fotografía antigua, casi de sueño. Córtale la lengua habla de las palabras que hieren y de las que se callan, con una fuerza visual que no deja indiferente. Una pieza de gran presencia para un muro principal."}, "09": {"f": "Psique tenía prohibido mirar a Eros. Aquí solo quedan las miradas.", "d": "En el mito griego, Psique amaba a Eros sin poder ver su rostro; cuando por fin lo miró a la luz de una lámpara, él huyó. Aquí, dos pares de ojos dibujados a grafito asoman entre franjas rosas, rodeados de un bordado rojo que parece encaje y de filigranas blancas, sobre un fondo gris. Es romántica, sensual y misteriosa a la vez, y cada puntada invita a mirarla de cerca. Ideal para una recámara, un vestidor o cualquier espacio que celebre el amor."}, "10": {"f": "Caballos que se trepan unos sobre otros para alcanzar el cielo.", "d": "Un díptico de horizonte amplio, en pastel seco y grafito: bajo un cielo de nubes suaves, sobre una tierra color ocre, un caballo blanco galopa solo. En el otro panel, una torre de caballos se sostiene en equilibrio imposible, como un carrusel que se quedó quieto, y un caballo oscuro escapa a todo galope. Carrusel tiene movimiento, calma y un toque de circo, y sus dos paneles se leen como una sola escena. Con el precio base más accesible de la colección, es la puerta de entrada ideal para un primer coleccionista."}, "11": {"f": "Una mujer que se abre como muñeca rusa para mostrar quién es por dentro.", "d": "Al pie de la obra, una palabra en cirílico le da nombre: Матрешка, matrioska, la muñeca rusa que guarda otra dentro de sí. Es un desnudo femenino dividido en piezas que encajan como esa muñeca, rodeado de flores, mandalas, escritura árabe y fragmentos de texto. Grafito, acuarela, pastel, tinta china y lápices de color conviven en una sola hoja, con una riqueza de detalle que se descubre poco a poco. Es íntima, valiente y la más personal de la colección."}};
+const OBRAS = {
+  '01':{t:'Piraña',          m:'Grafito sobre papel · 24 × 32 cm', g:'taller'},
+  '02':{t:'Don Gallo',       m:'Acuarela sobre papel algodón · 18 × 24 cm', g:'taller'},
+  '03':{t:'Ángeles',         m:'Cianotipia y grafito · 31 × 82 cm', g:'taller'},
+  '04':{t:'Volando',         m:'Cianotipia e hilo de algodón · 27.8 × 35.5 cm', g:'taller'},
+  '05':{t:'El Vajolote',     m:'Grafito y tiras de seda · 28 × 38 cm', g:'taller'},
+  '06':{t:'Muerdo',          m:'Grafito sobre papel algodón · 48 × 25 cm', g:'taller'},
+  '08':{t:'Córtale la lengua', m:'Cianotipia · 65 × 112 cm', g:'taller'},
+  '10':{t:'Carrusel',        m:'Pastel seco y grafito · díptico, 2 × (31 × 41 cm)', g:'taller'},
+  '07':{t:'Adulterio',       m:'Grabado en linóleo · 36 × 25 cm', g:'indep'},
+  '09':{t:'Psique & Eros',   m:'Grafito y bordado · 55 × 55.5 cm', g:'indep'},
+  '11':{t:'Matrioska',       m:'Grafito, acuarela, pastel, tinta china y lápices de color · 31.8 × 24 cm', g:'indep'},
+};
+const REGLAMENTO = '1.0';
+const SIN_CONFIG = SUPABASE_URL.startsWith('PEGA');
+const DEMO = /[?&]demo\b/.test(location.search);
+const $ = s => document.querySelector(s);
+const pesos = n => '$' + Number(n).toLocaleString('es-MX');
+let estado = null, desfase = 0, loteActivo = null, previos = {};
+
+/* ---------- datos ---------- */
+const BASES = {'01':5000,'02':5000,'03':8000,'04':6000,'05':6000,'06':8000,'07':10000,'08':15000,'09':20000,'10':4000,'11':15000};
+async function rpc(fn, args){
+  if (DEMO) return demoRpc(fn, args);
+  if (SIN_CONFIG){   // todavía sin base de datos: muestra las obras con su precio base y «Próximamente»
+    if (fn === 'pujar') throw new Error('La subasta todavía no abre.');
+    return { ahora:new Date().toISOString(), apertura:'2026-12-15T06:00:00Z', cierre:'2026-12-30T05:59:59Z', incremento:250,
+      lotes:Object.keys(BASES).sort().map(id=>({id, titulo:OBRAS[id].t, precio_base:BASES[id], puja_alta:null, lider:null, num_pujas:0})) };
+  }
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+    method:'POST',
+    headers:{'apikey':SUPABASE_ANON,'Authorization':'Bearer '+SUPABASE_ANON,'Content-Type':'application/json'},
+    body: JSON.stringify(args || {})
+  });
+  const j = await r.json().catch(()=>({}));
+  if (!r.ok) throw new Error(j.message || 'No se pudo conectar. Intenta de nuevo.');
+  return j;
+}
+let demoData = null;
+function demoRpc(fn, a){
+  if (!demoData){
+    const base = BASES;
+    const ahora = new Date();
+    demoData = { ahora:ahora.toISOString(), apertura:new Date(ahora-864e5).toISOString(),
+      cierre:new Date(+ahora + 5*864e5 + 3*36e5).toISOString(), incremento:250,
+      lotes:Object.keys(base).sort().map(id=>({id, titulo:OBRAS[id].t, precio_base:base[id], puja_alta:null, lider:null, num_pujas:0})) };
+    const l = demoData.lotes; l[2].puja_alta=9500; l[2].lider='Mariana R.'; l[2].num_pujas=4;
+    l[8].puja_alta=21000; l[8].lider='Jorge P.'; l[8].num_pujas=2; l[0].puja_alta=5250; l[0].lider='Ana L.'; l[0].num_pujas=2;
+  }
+  demoData.ahora = new Date().toISOString();
+  if (fn === 'pujar'){
+    const l = demoData.lotes.find(x=>x.id===a.p_lote);
+    const min = l.puja_alta ? l.puja_alta + 250 : l.precio_base;
+    if (a.p_monto < min) return Promise.reject(new Error(`La puja mínima para esta obra es de ${pesos(min)}.`));
+    const p = a.p_nombre.trim().split(/\s+/);
+    Object.assign(l, {puja_alta:a.p_monto, lider:p[0] + (p[1] ? ' ' + p[1][0] + '.' : ''), num_pujas:l.num_pujas+1});
+  }
+  return Promise.resolve(JSON.parse(JSON.stringify(demoData)));
+}
+
+/* ---------- pintar ---------- */
+function fase(){
+  if (!estado) return 'cargando';
+  const t = Date.now() + desfase;
+  if (t < Date.parse(estado.apertura)) return 'antes';
+  if (t > Date.parse(estado.cierre)) return 'cerrada';
+  return 'abierta';
+}
+function minimo(l){ return l.puja_alta ? l.puja_alta + estado.incremento : l.precio_base; }
+
+function pintar(){
+  const f = fase();
+  for (const l of estado.lotes){
+    const o = OBRAS[l.id] || {t:l.titulo, m:'', g:'taller'};
+    let card = document.getElementById('lote-' + l.id);
+    if (!card){
+      card = document.createElement('article');
+      card.className = 'lot'; card.id = 'lote-' + l.id;
+      card.innerHTML = `<a class="img" href="#lote-${l.id}" title="Ver la obra"><img loading="lazy" alt="" src="../media/obras/lote${l.id}.jpg"></a>
+        <div class="body"><div class="num">Lote ${l.id}</div><h3></h3><div class="meta"></div>
+        <div class="row"><div><div class="lbl"></div><div class="amt"></div><div class="who"></div></div>
+        <button class="btn" type="button">Pujar</button></div></div>`;
+      card.querySelector('h3').textContent = o.t;
+      card.querySelector('img').alt = o.t;
+      card.querySelector('.meta').textContent = o.m;
+      card.querySelector('.img').onclick = ev => { ev.preventDefault(); verObra(l.id); };
+      card.querySelector('h3').onclick = () => verObra(l.id);
+      card.querySelector('.row button').onclick = () => abrir(l.id);
+      $(o.g === 'indep' ? '#gridIndep' : '#gridTaller').appendChild(card);
+    }
+    const hay = l.puja_alta != null;
+    card.querySelector('.lbl').textContent = f === 'cerrada' ? (hay ? 'Puja ganadora' : 'Sin pujas') : (hay ? 'Puja más alta' : 'Precio base');
+    card.querySelector('.amt').textContent = pesos(hay ? l.puja_alta : l.precio_base);
+    card.querySelector('.who').textContent = hay ? `${l.lider} · ${l.num_pujas} ${l.num_pujas === 1 ? 'puja' : 'pujas'}` : 'Aún sin pujas';
+    const b = card.querySelector('.row button');
+    b.disabled = f !== 'abierta';
+    b.textContent = f === 'antes' ? 'Abre el 15 dic' : f === 'cerrada' ? 'Cerrada' : 'Pujar';
+    if (previos[l.id] != null && previos[l.id] !== l.puja_alta){ card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); }
+    previos[l.id] = l.puja_alta;
+  }
+  const pill = $('#pill');
+  pill.className = 'pill' + (f === 'abierta' ? '' : ' off');
+  pill.textContent = {antes:'Próximamente', abierta:'Subasta abierta', cerrada:'Subasta cerrada'}[f];
+  if (loteActivo) actualizarDialogo();
+}
+
+function reloj(){
+  if (!estado) return;
+  const f = fase(), t = Date.now() + desfase;
+  const meta = f === 'antes' ? Date.parse(estado.apertura) : Date.parse(estado.cierre);
+  $('#estadoK').textContent = f === 'antes' ? 'Abre en' : f === 'abierta' ? 'Cierra en' : 'Estado';
+  if (f === 'cerrada'){ $('#reloj').textContent = '¡Gracias por participar!'; return; }
+  let s = Math.max(0, Math.floor((meta - t) / 1000));
+  const d = Math.floor(s/86400); s%=86400; const h = Math.floor(s/3600); s%=3600; const m = Math.floor(s/60); s%=60;
+  $('#reloj').textContent = (d ? d + 'd ' : '') + `${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
+  if ((meta - t) < 1000 && (meta - t) > -2000) cargar();
+}
+
+async function cargar(){
+  try{
+    estado = await rpc('estado_subasta');
+    desfase = Date.parse(estado.ahora) - Date.now();
+    pintar();
+  }catch(e){ $('#pill').textContent = 'Sin conexión'; $('#pill').className = 'pill off'; }
+}
+
+/* ---------- formulario ---------- */
+const guardado = (()=>{ try{ return JSON.parse(localStorage.getItem('artemisa-postor') || '{}'); }catch(e){ return {}; } })();
+function abrir(id){
+  loteActivo = id;
+  $('#fNombre').value = guardado.nombre || ''; $('#fEmail').value = guardado.email || ''; $('#fTel').value = guardado.tel || '';
+  $('#fMsg').textContent = ''; $('#fMsg').className = 'msg'; $('#fSend').disabled = false;
+  modoRecordado(guardado.firmo === REGLAMENTO && !!guardado.email);
+  actualizarDialogo(true);
+  $('#dlg').showModal();
+}
+function verObra(id){
+  const o = OBRAS[id], tx = TEXTOS[id] || {}, card = document.getElementById('lote-' + id);
+  $('#vImg').src = `../media/obras/lote${id}-grande.jpg`; $('#vImg').alt = o.t;
+  $('#vNum').textContent = 'Lote ' + id; $('#vTit').textContent = o.t; $('#vMeta').textContent = o.m;
+  $('#vFrase').textContent = tx.f || ''; $('#vDesc').textContent = tx.d || '';
+  $('#vLbl').textContent = card.querySelector('.lbl').textContent; $('#vAmt').textContent = card.querySelector('.amt').textContent;
+  const b = card.querySelector('.row button'); $('#vPujar').disabled = b.disabled; $('#vPujar').textContent = b.textContent;
+  $('#vPujar').onclick = () => { $('#ver').close(); abrir(id); };
+  $('#ver').showModal();
+}
+$('#ver').addEventListener('click', e => { if (e.target.id === 'ver') $('#ver').close(); });
+function modoRecordado(si){
+  $('#yo').hidden = !si; $('#datos').hidden = si; $('#fOk').checked = si;
+  if (si){ $('#yoNombre').textContent = guardado.nombre; $('#yoEmail').textContent = guardado.email; }
+}
+$('#yoCambiar').onclick = () => {
+  try{ localStorage.removeItem('artemisa-postor'); }catch(e){}
+  for (const k in guardado) delete guardado[k];
+  $('#fNombre').value = $('#fEmail').value = $('#fTel').value = '';
+  modoRecordado(false); $('#fNombre').focus();
+};
+function actualizarDialogo(reset){
+  const l = estado.lotes.find(x => x.id === loteActivo); if (!l) return;
+  const min = minimo(l);
+  $('#fTitulo').textContent = `Lote ${l.id} · ${OBRAS[l.id] ? OBRAS[l.id].t : l.titulo}`;
+  $('#fActual').innerHTML = l.puja_alta
+    ? `Puja más alta: <b>${pesos(l.puja_alta)}</b> (${l.lider}). Tu puja mínima: <b>${pesos(min)}</b>.`
+    : `Aún sin pujas. Precio base: <b>${pesos(min)}</b>.`;
+  const inp = $('#fMonto'); inp.min = min;
+  if (reset || +inp.value < min) inp.value = min;
+  $('#quick').innerHTML = '';
+  [0, 250, 500, 1000].forEach(extra => {
+    const b = document.createElement('button'); b.type = 'button';
+    b.textContent = extra ? '+' + pesos(extra) : 'Mínimo';
+    b.onclick = () => { inp.value = min + extra; };
+    $('#quick').appendChild(b);
+  });
+}
+$('#fCancel').onclick = () => { $('#dlg').close(); };
+$('#dlg').addEventListener('close', () => { loteActivo = null; });
+$('#form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const msg = $('#fMsg'); msg.className = 'msg err';
+  const monto = Math.round(+$('#fMonto').value), nombre = $('#fNombre').value.trim(),
+        email = $('#fEmail').value.trim(), tel = $('#fTel').value.trim();
+  if (nombre.split(/\s+/).length < 2) return msg.textContent = 'Escribe tu nombre y apellido.';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return msg.textContent = 'Revisa tu correo.';
+  if (tel.replace(/\D/g,'').length < 10) return msg.textContent = 'Escribe un celular de 10 dígitos.';
+  if (!$('#fOk').checked) return msg.textContent = 'Para pujar necesitas aceptar el Reglamento.';
+  if (!confirm(`¿Confirmas tu puja de ${pesos(monto)}?`)) return;
+  $('#fSend').disabled = true; msg.className = 'msg'; msg.textContent = 'Enviando…';
+  try{
+    estado = await rpc('pujar', {p_lote:loteActivo, p_monto:monto, p_nombre:nombre, p_email:email, p_telefono:tel, p_reglamento:REGLAMENTO});
+    try{ Object.assign(guardado, {nombre, email, tel, firmo:REGLAMENTO}); localStorage.setItem('artemisa-postor', JSON.stringify(guardado)); }catch(e){}
+    pintar();
+    msg.className = 'msg ok'; msg.textContent = `¡Listo! Vas ganando con ${pesos(monto)}. Te avisaremos por WhatsApp si alguien te supera.`;
+    setTimeout(() => $('#dlg').open && $('#dlg').close(), 2600);
+  }catch(e){
+    msg.className = 'msg err'; msg.textContent = e.message; $('#fSend').disabled = false;
+    cargar();
+  }
+});
+
+/* ---------- arranque ---------- */
+if (DEMO) $('#demo').hidden = false;
+cargar();
+setInterval(reloj, 1000);
+setInterval(() => { if (!document.hidden) cargar(); }, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) cargar(); });
+</script>
+</body>
+</html>
