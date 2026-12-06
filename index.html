@@ -620,6 +620,27 @@
   .md-nota{font-size:14px !important;margin:0 !important;color:var(--graphite);}
   @media (prefers-reduced-motion:reduce){.md-fill{transition:none;}}
 
+  /* ---------- "DONAR" POPUP (bank transfer details) ---------- */
+  .pago-panel{max-width:560px;}
+  .pago-titulo{font-size:clamp(26px,3.4vw,32px);margin:8px 0 12px;padding-right:40px;}
+  .pago-intro{font-size:16px;color:var(--graphite);margin-bottom:22px;}
+  .pago-datos{margin:0 0 22px;border-top:1px solid var(--line);}
+  .pago-fila{display:grid;grid-template-columns:96px 1fr;gap:4px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);}
+  .pago-fila dt{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--graphite);}
+  .pago-fila dd{margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .pago-valor{font-size:17px;color:var(--ink);font-weight:500;}
+  .pago-num{font-family:'IBM Plex Mono',monospace;font-size:16px;letter-spacing:0.04em;}
+  .pago-copiar{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+    padding:6px 10px;border:1px solid var(--line);background:var(--paper-raised);color:var(--ink);cursor:pointer;flex-shrink:0;}
+  .pago-copiar:hover{border-color:var(--sienna);color:var(--sienna);}
+  .pago-copiar.copiado{background:var(--sienna);border-color:var(--sienna);color:var(--paper);}
+  .pago-aviso{font-size:14px;line-height:1.6;color:var(--ink);background:var(--paper-raised);
+    border-left:3px solid var(--sienna);padding:12px 14px;margin:0 0 20px;}
+  .pago-nota{font-size:15px;color:var(--graphite);line-height:1.7;}
+  .pago-nota a{color:var(--sienna);overflow-wrap:anywhere;}
+  .pago-nota .pago-copiar{margin:0 4px;vertical-align:1px;}
+  @media (max-width:560px){ .pago-fila{grid-template-columns:1fr;} }
+
   /* ---------- "EL EVENTO" ----------
      Details box + a button to the gallery. */
   .evento-info{background:var(--paper-raised);border:1px solid var(--line);padding:30px 32px;max-width:760px;}
@@ -1754,6 +1775,45 @@
           <p class="md-nota">Cada <strong>$2,000</strong> equivalen a <strong>una semana de alimento</strong> para los ajolotes de Axolotitlán. Cada 4 semanas completas se juntan en <strong>1 mes</strong>.</p>
         </div>
 
+
+        <button type="button" class="btn btn-primary" data-open-modal="modal-transferencia">Donar</button>
+      </div>
+
+      <!-- POPUP: "Donar" — bank transfer details. Edit the rows below;
+           each "Copiar" button copies its data-copiar value. -->
+      <div class="artist-modal" id="modal-transferencia" hidden role="dialog" aria-modal="true" aria-labelledby="pago-titulo">
+        <div class="artist-modal-backdrop"></div>
+        <div class="artist-modal-panel pago-panel">
+          <button class="artist-modal-close" aria-label="Cerrar">✕</button>
+          <div class="eyebrow">donación por transferencia</div>
+          <h3 class="pago-titulo" id="pago-titulo">Haz tu donación</h3>
+          <p class="pago-intro">Dona la cantidad que quieras: cada $2,000 son una semana de alimento para los ajolotes. Transfiere a esta cuenta:</p>
+          <dl class="pago-datos">
+            <div class="pago-fila">
+              <dt>Banco</dt>
+              <dd><span class="pago-valor">BanBajío</span></dd>
+            </div>
+            <div class="pago-fila">
+              <dt>Titular</dt>
+              <dd><span class="pago-valor">ALAIA HELENA ESTEBAN SANDOVAL</span><button type="button" class="pago-copiar" data-copiar="ALAIA HELENA ESTEBAN SANDOVAL">Copiar</button></dd>
+            </div>
+            <div class="pago-fila">
+              <dt>CLABE</dt>
+              <dd><span class="pago-valor pago-num">030 180 90005022723 4</span><button type="button" class="pago-copiar" data-copiar="030180900050227234">Copiar</button></dd>
+            </div>
+            <div class="pago-fila">
+              <dt>Concepto</dt>
+              <dd><span class="pago-valor">Donación</span><button type="button" class="pago-copiar" data-copiar="Donación">Copiar</button></dd>
+            </div>
+          </dl>
+          <p class="pago-aviso">Antes de transferir, verifica que la cuenta esté a nombre de <strong>Alaia Helena Esteban Sandoval</strong>. Es la única cuenta de Artemisa: si alguien te comparte otros datos, no transfieras y escríbenos a <strong>contacto@proyectartemisa.com</strong> o por Instagram a <strong>@artemisa.proyect</strong>.</p>
+          <p class="pago-nota">
+            Envía tu comprobante a
+            <a href="mailto:contacto@proyectartemisa.com?subject=Comprobante%20de%20donaci%C3%B3n">contacto@proyectartemisa.com</a>
+            <button type="button" class="pago-copiar" data-copiar="contacto@proyectartemisa.com">Copiar</button>
+            para sumar tu donación a la barra.
+          </p>
+        </div>
       </div>
 
     </div>
@@ -1901,6 +1961,27 @@
     if (e.key === 'Escape'){
       document.querySelectorAll('.artist-modal').forEach(function(m){ if (!m.hidden) closeModal(m); });
     }
+  });
+
+  // "Donar" popup: "Copiar" buttons copy their data-copiar value and
+  // briefly say "¡Copiado!".
+  document.querySelectorAll('.pago-copiar').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var texto = btn.getAttribute('data-copiar');
+      function listo(){
+        btn.textContent = '¡Copiado!'; btn.classList.add('copiado');
+        setTimeout(function(){ btn.textContent = 'Copiar'; btn.classList.remove('copiado'); }, 1600);
+      }
+      function aLaAntigua(){
+        var t = document.createElement('textarea');
+        t.value = texto; t.style.position = 'fixed'; t.style.opacity = '0';
+        btn.parentNode.appendChild(t); t.select();
+        try { if (document.execCommand('copy')) listo(); } catch (e) {}
+        t.remove();
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(listo, aLaAntigua);
+      else aLaAntigua();
+    });
   });
 
   // Donation milestone bar ("Donación abierta"): every $2,000 is one week
