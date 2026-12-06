@@ -577,6 +577,10 @@
   .lightbox-close:hover{background:rgb(0 0 0 / 0.6);}
 
   /* participar */
+  .lot-quote,.lot-desc{display:none;}
+  .lightbox-quote{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:18px;color:#F4C9A8;margin-top:8px;}
+  .lightbox-desc{max-width:640px;margin:6px auto 0;font-size:15px;line-height:1.6;text-align:left;opacity:0.92;}
+  .lot-quote-old{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:15px;line-height:1.35;color:var(--sienna);margin-top:6px;}
   .participar-cta{margin-top:44px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
   /* "Donación abierta" box under the steps, same card look as the collab boxes */
   .donacion{
@@ -773,14 +777,14 @@
       <p class="hero-desc">Subasta de arte solidaria. Obras originales, historias reales y una causa para creer que el arte también repara.</p>
 
       <div class="hero-meta">
-        <span>Subasta en línea&nbsp;<b>15 de diciembre – 15 de enero</b></span>
+        <span>Subasta en línea&nbsp;<b>15 – 29 de diciembre</b></span>
         <span>Obras&nbsp;<b>8 reimaginadas + 3 independientes</b></span>
         <span>Destino&nbsp;<b>Ajolotes de Axolotitlán</b></span>
       </div>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#obras">Ver las obras</a>
-        <a class="btn btn-ghost" href="#proposito">Conoce el proyecto</a>
+        <a class="btn btn-primary" href="subasta/">Ir a la subasta</a>
+        <a class="btn btn-ghost" href="#obras">Ver las obras</a>
       </div>
     </div>
   </div>
@@ -819,11 +823,11 @@
       <div class="evento-info reveal">
         <div class="prose">
           <p><strong>El evento presencial ya se realizó.</strong> Gracias a las niñas, los niños y sus familias, y a todas las personas que nos acompañaron.</p>
-          <p>La subasta continúa <strong>en línea</strong> del <strong>15 de diciembre de 2026</strong> a la <strong>medianoche del 15 de enero de 2027</strong>. Gana la última puja registrada antes del cierre.</p>
+          <p>La subasta continúa <strong>en línea</strong> del <strong>15 de diciembre</strong> al <strong>29 de diciembre de 2026 a las 11:59 p.m.</strong> Gana la puja más alta registrada antes del cierre.</p>
         </div>
       </div>
       <div class="evento-acciones reveal">
-        <a class="btn btn-primary" href="#obras">Ver las obras <span class="flecha" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="subasta/">Ir a la subasta <span class="flecha" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -1359,7 +1363,7 @@
       <div class="section-head reveal">
         <div class="eyebrow">la colección</div>
         <h2>Obras reimaginadas</h2>
-        <p class="lede">Ocho obras nacidas del taller de arte en la Casa de Cultura Jaime Sabines: cada una reimagina el dibujo de una niña o un niño. Salen a subasta en línea del 15 de diciembre de 2026 a la medianoche del 15 de enero de 2027. Haz clic en cada una para verla en grande y en detalle.</p>
+        <p class="lede">Ocho obras nacidas del taller de arte en la Casa de Cultura Jaime Sabines: cada una reimagina el dibujo de una niña o un niño. Salen a subasta en línea del 15 al 29 de diciembre de 2026. Haz clic en cada una para verla en grande y en detalle.</p>
       </div>
 
       <div class="lots lots-collage reveal">
@@ -1368,6 +1372,7 @@
           <div class="lot-label">
             <div class="lot-title">Piraña</div>
             <div class="lot-meta">Grafito sobre papel · Alaia Esteban · 24 × 32 cm</div>
+            <div class="lot-quote">El depredador que el mar nunca se atrevió a inventar.</div><div class="lot-desc">Cabeza de jaguar, cuerpo de tiburón y un rugido que parece salirse del papel. Alaia Esteban fusionó a los dos cazadores más temidos de la tierra y del agua en un solo animal, trazado a grafito con paciencia de anatomista: cada mancha del pelaje, cada colmillo, cada branquia. Es una pieza en blanco y negro de presencia imponente, que domina cualquier pared donde se cuelgue. Para quien busca una obra con carácter y no le teme a la mirada de una fiera.</div>
             <div class="lot-price"><span class="lot-price-label">Precio base</span><span class="lot-price-value">$5,000</span></div>
           </div>
         </button>
@@ -1376,6 +1381,7 @@
           <div class="lot-label">
             <div class="lot-title">Don Gallo</div>
             <div class="lot-meta">Acuarela sobre papel algodón 100% · Alaia Esteban · 18 × 24 cm</div>
+            <div class="lot-quote">Mitad gallo de pelea, mitad pez dorado: toda la elegancia de los dos.</div><div class="lot-desc">Una cresta carmesí que arde como fuego y, en el mismo trazo, un cuerpo de escamas doradas que se deshace en aletas de seda. Don Gallo es la acuarela más luminosa de la colección: transparente, delicada y llena de color, pintada sobre papel 100 % algodón. Mira de frente con su ojo ámbar, orgulloso como todo gallo y sereno como todo pez. Una obra para iluminar una sala, un comedor o un estudio, y para arrancar una sonrisa a quien la mire.</div>
             <div class="lot-price"><span class="lot-price-label">Precio base</span><span class="lot-price-value">$5,000</span></div>
           </div>
         </button>
@@ -1384,6 +1390,7 @@
           <div class="lot-label">
             <div class="lot-title">Ángeles</div>
             <div class="lot-meta">Cianotipia sobre papel algodón 100% y grafito · Alaia Esteban · 31 × 82 cm · Inspirado en: Sara</div>
+            <div class="lot-quote">Seis conejos alados cruzan un cielo azul de una sola pieza.</div><div class="lot-desc">En una franja larga de cianotipia, la técnica del siglo XIX que tiñe el papel con la luz del sol, seis conejos con alas avanzan en fila, como los cuadros de una película. Son blancos sobre un azul profundo, casi nocturno, con toques de grafito. Ángeles nace de un dibujo de Sara, alumna de las clases de Alaia, y conserva la ternura de su idea original. Su formato horizontal la hace ideal sobre una cabecera, un sofá o a lo largo de un pasillo.</div>
             <div class="lot-price"><span class="lot-price-label">Precio base</span><span class="lot-price-value">$8,000</span></div>
           </div>
         </button>
@@ -1392,6 +1399,7 @@
           <div class="lot-label">
             <div class="lot-title">Volando</div>
             <div class="lot-meta">Cianotipia sobre papel algodón 100% e hilo de algodón · Alaia Esteban · 27.8 × 35.5 cm · Inspirado en: Sara</div>
+            <div class="lot-quote">Un conejo que decidió no volver a tocar el suelo.</div><div class="lot-desc">El salto se vuelve vuelo: un conejo con alas de ave se lanza a través de un cielo de cianotipia, rodeado por un marco de filigranas recortadas y bordadas con hilo de algodón. Cada puntada, cada estrella cosida y cada orilla recortada hacen de esta obra una pieza de taller en el sentido más noble: hecha despacio y con las manos. También nace de un dibujo de Sara y es la hermana mayor de Ángeles: juntas cuentan la misma historia; separadas, cada una brilla sola.</div>
             <div class="lot-price"><span class="lot-price-label">Precio base</span><span class="lot-price-value">$6,000</span></div>
           </div>
         </button>
@@ -1400,6 +1408,7 @@
           <div class="lot-label">
             <div class="lot-title">El Vajolote</div>
             <div class="lot-meta">Grafito sobre papel 100% de algodón y tiras 100% de seda · Alaia Esteban · 28 × 38 cm · Inspirado en: Herminio</div>
+            <div class="lot-quote">Mitad vaca, mitad ajolote: el animal más mexicano que nunca existió.</div><div class="lot-desc">Con la cabeza y las branquias de un ajolote y el cuerpo robusto de una vaca, El Vajolote camina sobre el papel como si siempre hubiera estado ahí. Está dibujado a grafito con detalle escultórico y atravesado por tiras de seda rosa y verde, tejidas en el papel como si fuera tela. Es la obra que mejor resume la causa de esta subasta: un ajolote convertido en arte para ayudar a los ajolotes reales. Nace de un dibujo de Herminio.</div>
             <div class="lot-price"><span class="lot-price-label">Precio base</span><span class="lot-price-value">$6,000</span></div>
           </div>
         </button>
@@ -1408,6 +1417,7 @@
           <div class="lot-label">
             <div class="lot-title">Muerdo</div>
             <div class="lot-meta">Grafito sobre papel 100% algodón · Alaia Esteban · 48 × 25 cm · Inspirado en: Johnatan</div>
+            <div class="lot-quote">El mejor amigo del hombre, con una sonrisa que no vas a olvidar.</div><div class="lot-desc">Un perro de mirada dulce y orejas caídas, dibujado a grafito con un realismo casi fotográfico, abre una boca imposible: una franja negra erizada de colmillos que parte la imagen en dos. Muerdo juega con lo tierno y lo inquietante a la vez, y por eso atrapa la vista de inmediato. Nace de la imaginación de Johnatan y es la pieza más audaz de la colección. Para coleccionistas con sentido del humor y gusto por lo inesperado.</div>
             <div class="lot-price"><span class="lot-price-label">Precio base</span><span class="lot-price-value">$8,000</span></div>
           </div>
         </button>
@@ -1416,6 +1426,7 @@
           <div class="lot-label">
             <div class="lot-title">Córtale la lengua</div>
             <div class="lot-meta">Cianotipia · Alaia Esteban · 65 × 112 cm</div>
+            <div class="lot-quote">Dos serpientes, una boca abierta y una advertencia que no admite réplica.</div><div class="lot-desc">Doce hojas de cianotipia se unen como un mosaico para formar una sola escena: dos serpientes se enfrentan con la lengua bífida al aire, mientras un rostro de perfil, con la boca abierta, las espera. El azul de Prusia y los blancos lechosos de la cianotipia le dan un aire de fotografía antigua, casi de sueño. Córtale la lengua habla de las palabras que hieren y de las que se callan, con una fuerza visual que no deja indiferente. Una pieza de gran presencia para un muro principal.</div>
             <div class="lot-price"><span class="lot-price-label">Precio base</span><span class="lot-price-value">$15,000</span></div>
           </div>
         </button>
@@ -1424,6 +1435,7 @@
           <div class="lot-label">
             <div class="lot-title">Carrusel</div>
             <div class="lot-meta">Pastel seco y grafito · Alaia Esteban · Díptico, 2 paneles de 31 × 41 cm</div>
+            <div class="lot-quote">Caballos que se trepan unos sobre otros para alcanzar el cielo.</div><div class="lot-desc">Un díptico de horizonte amplio, en pastel seco y grafito: bajo un cielo de nubes suaves, sobre una tierra color ocre, un caballo blanco galopa solo. En el otro panel, una torre de caballos se sostiene en equilibrio imposible, como un carrusel que se quedó quieto, y un caballo oscuro escapa a todo galope. Carrusel tiene movimiento, calma y un toque de circo, y sus dos paneles se leen como una sola escena. Con el precio base más accesible de la colección, es la puerta de entrada ideal para un primer coleccionista.</div>
             <div class="lot-price"><span class="lot-price-label">Precio base</span><span class="lot-price-value">$4,000</span></div>
           </div>
         </button>
@@ -1441,6 +1453,7 @@
           <div class="lot-label">
             <div class="lot-title">Adulterio</div>
             <div class="lot-meta">Grabado en linóleo · Alaia Esteban · 36 × 25 cm</div>
+            <div class="lot-quote">Un sello rojo para la mujer que se atreve a ser algo más.</div><div class="lot-desc">Una página escrita a mano repite en inglés el monólogo de la «cool girl»: todo lo que una mujer finge para ser deseada. Encima, un grabado en linóleo impreso en rojo cae como un sello y cubre las palabras hasta volverlas casi ilegibles. Adulterio no es una historia de amor: es una obra antirromántica sobre la marca que se le pone a una mujer cada vez que se atreve a ser algo más que lo que un hombre espera de ella. Una obra para quien colecciona ideas, no solo imágenes.</div>
             <div class="lot-price"><span class="lot-price-label">Precio base</span><span class="lot-price-value">$10,000</span></div>
           </div>
         </button>
@@ -1449,6 +1462,7 @@
           <div class="lot-label">
             <div class="lot-title">Psique &amp; Eros</div>
             <div class="lot-meta">Grafito y bordado · Alaia Esteban · 55 × 55.5 cm</div>
+            <div class="lot-quote">Psique tenía prohibido mirar a Eros. Aquí solo quedan las miradas.</div><div class="lot-desc">En el mito griego, Psique amaba a Eros sin poder ver su rostro; cuando por fin lo miró a la luz de una lámpara, él huyó. Aquí, dos pares de ojos dibujados a grafito asoman entre franjas rosas, rodeados de un bordado rojo que parece encaje y de filigranas blancas, sobre un fondo gris. Es romántica, sensual y misteriosa a la vez, y cada puntada invita a mirarla de cerca. Ideal para una recámara, un vestidor o cualquier espacio que celebre el amor.</div>
             <div class="lot-price"><span class="lot-price-label">Precio base</span><span class="lot-price-value">$20,000</span></div>
           </div>
         </button>
@@ -1457,6 +1471,7 @@
           <div class="lot-label">
             <div class="lot-title">Matrioska</div>
             <div class="lot-meta">Grafito, acuarela, pastel, tinta china y lápices de color · Alaia Esteban · 31.8 × 24 cm</div>
+            <div class="lot-quote">Una mujer que se abre como muñeca rusa para mostrar quién es por dentro.</div><div class="lot-desc">Al pie de la obra, una palabra en cirílico le da nombre: Матрешка, matrioska, la muñeca rusa que guarda otra dentro de sí. Es un desnudo femenino dividido en piezas que encajan como esa muñeca, rodeado de flores, mandalas, escritura árabe y fragmentos de texto. Grafito, acuarela, pastel, tinta china y lápices de color conviven en una sola hoja, con una riqueza de detalle que se descubre poco a poco. Es íntima, valiente y la más personal de la colección.</div>
             <div class="lot-price"><span class="lot-price-label">Precio base</span><span class="lot-price-value">$15,000</span></div>
           </div>
         </button>
@@ -1672,12 +1687,12 @@
         <div class="step">
           <div class="step-num">N.º 02</div>
           <h3>Puja en línea</h3>
-          <p>La subasta está abierta del 15 de diciembre de 2026 a la medianoche del 15 de enero de 2027.</p>
+          <p>La subasta está abierta del 15 de diciembre de 2026 al 29 de diciembre a las 11:59 p.m. Cada puja debe superar la anterior por al menos $250.</p>
         </div>
         <div class="step">
           <div class="step-num">N.º 03</div>
           <h3>Defiende tu obra</h3>
-          <p>Puja, vuelve a pujar y defiende tu obra hasta el último minuto: gana la última puja registrada antes del cierre.</p>
+          <p>Puja, vuelve a pujar y defiende tu obra hasta el último minuto: gana la puja más alta registrada antes del cierre. Te avisamos por WhatsApp si alguien te supera.</p>
         </div>
         <div class="step">
           <div class="step-num">N.º 04</div>
@@ -1687,7 +1702,8 @@
       </div>
 
       <div class="participar-cta reveal">
-        <a class="btn btn-primary" href="#obras">Ver las obras</a>
+        <a class="btn btn-primary" href="subasta/">Ir a la subasta</a>
+        <a class="btn btn-ghost" href="subasta/reglamento/">Leer el reglamento</a>
       </div>
 
       <!-- Donación abierta: stays open after the event. -->
@@ -1762,7 +1778,7 @@
           <div class="footer-word">Artemisa</div>
           <div class="footer-meta">
             <span>Subasta de arte solidaria · Ciudad de México</span>
-            <span>Subasta en línea: 15 de diciembre de 2026 – 15 de enero de 2027</span>
+            <span>Subasta en línea: 15 – 29 de diciembre de 2026</span>
                       </div>
         </div>
         <!-- Column 2: "Contáctanos" — each link has a small inline SVG
@@ -1846,7 +1862,7 @@
       var titulo = card.querySelector('.lot-title');
       lbImg.alt = titulo ? titulo.textContent : '';
       lbCap.innerHTML = '';
-      [['.lot-art span', 'lightbox-num'], ['.lot-title', 'lightbox-title'], ['.lot-meta', 'lightbox-meta']].forEach(function(p){
+      [['.lot-art span', 'lightbox-num'], ['.lot-title', 'lightbox-title'], ['.lot-meta', 'lightbox-meta'], ['.lot-quote', 'lightbox-quote'], ['.lot-desc', 'lightbox-desc']].forEach(function(p){
         var el = card.querySelector(p[0]);
         if (el){ var d = document.createElement('div'); d.className = p[1]; d.textContent = el.textContent; lbCap.appendChild(d); }
       });
