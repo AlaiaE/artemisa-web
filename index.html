@@ -588,6 +588,7 @@
     background:var(--paper-raised);border:1px solid var(--line);
     display:flex;flex-direction:column;align-items:flex-start;gap:12px;
   }
+  #donar .donacion{margin-top:0;}
   .donacion h3{font-size:clamp(24px,3vw,30px);}
   .donacion p{font-size:16.5px;margin-bottom:8px;}
 
@@ -809,6 +810,87 @@
       </div>
     </div>
   </div>
+
+  <!-- ============================================================
+       SECTION: "DONAR" — the "Donación abierta" box (milestone bar +
+       "Donar" button + bank-details popup), placed right after the
+       hero so visitors see it without scrolling to the end.
+       ============================================================ -->
+  <section id="donar">
+    <div class="wrap">
+      <!-- Donación abierta: stays open after the event. -->
+      <div class="donacion reveal">
+        <div class="eyebrow">otra forma de ayudar</div>
+        <h3>Donación abierta</h3>
+        <p>Además de la subasta, puedes donar la cantidad que quieras: los ajolotes de Axolotitlán necesitan alimento todo el año. Cada aportación cuenta.</p>
+
+        <!-- Milestone bar: every $2,000 = 1 week of food for the
+             axolotls; every 4 completed weeks are compacted into one
+             "Mes" badge. Drawn by the <script> at the end of the page.
+             WHERE THE NUMBERS COME FROM:
+               data-hoja       link to the published Google Sheet (CSV).
+                               Its column A holds the labels "Recaudado"
+                               and "Meta", column B the amounts. When it
+                               loads, it replaces the two numbers below.
+               data-recaudado  total raised so far (used if there's no Sheet)
+               data-meta       overall goal in pesos (used if there's no Sheet)
+               data-semana     pesos per milestone (one week of food) -->
+        <div class="meta-donacion" id="meta-donacion"
+             data-hoja="https://docs.google.com/spreadsheets/d/e/2PACX-1vSdboiYR33WDbmhteE9ZCCW3ZPhRzkfL3GI3JhumzcyXy7qrriTRbRHX81i8zH3E0F0yFxqGPCOK7jm/pub?output=csv"
+             data-recaudado="0"
+             data-meta="24000"
+             data-semana="2000">
+          <div class="md-head">
+            <span class="md-total"><strong class="md-recaudado">$0</strong> recaudados</span>
+            <span class="md-meta">Meta: <strong class="md-meta-num">$24,000</strong></span>
+          </div>
+          <div class="md-track" role="progressbar" aria-label="Semanas de alimento para los ajolotes" aria-valuemin="0"></div>
+          <p class="md-resumen" aria-live="polite"></p>
+          <p class="md-nota">Cada <strong>$2,000</strong> equivalen a <strong>una semana de alimento</strong> para los ajolotes de Axolotitlán. Cada 4 semanas completas se juntan en <strong>1 mes</strong>.</p>
+        </div>
+
+
+        <button type="button" class="btn btn-primary" data-open-modal="modal-transferencia">Donar</button>
+      </div>
+
+      <!-- POPUP: "Donar" — bank transfer details. Edit the rows below;
+           each "Copiar" button copies its data-copiar value. -->
+      <div class="artist-modal" id="modal-transferencia" hidden role="dialog" aria-modal="true" aria-labelledby="pago-titulo">
+        <div class="artist-modal-backdrop"></div>
+        <div class="artist-modal-panel pago-panel">
+          <button class="artist-modal-close" aria-label="Cerrar">✕</button>
+          <div class="eyebrow">donación por transferencia</div>
+          <h3 class="pago-titulo" id="pago-titulo">Haz tu donación</h3>
+          <p class="pago-intro">Dona la cantidad que quieras: cada $2,000 son una semana de alimento para los ajolotes. Transfiere a esta cuenta:</p>
+          <dl class="pago-datos">
+            <div class="pago-fila">
+              <dt>Banco</dt>
+              <dd><span class="pago-valor">BanBajío</span></dd>
+            </div>
+            <div class="pago-fila">
+              <dt>Titular</dt>
+              <dd><span class="pago-valor">ALAIA HELENA ESTEBAN SANDOVAL</span><button type="button" class="pago-copiar" data-copiar="ALAIA HELENA ESTEBAN SANDOVAL">Copiar</button></dd>
+            </div>
+            <div class="pago-fila">
+              <dt>CLABE</dt>
+              <dd><span class="pago-valor pago-num">030 180 90005022723 4</span><button type="button" class="pago-copiar" data-copiar="030180900050227234">Copiar</button></dd>
+            </div>
+            <div class="pago-fila">
+              <dt>Concepto</dt>
+              <dd><span class="pago-valor">Donación</span><button type="button" class="pago-copiar" data-copiar="Donación">Copiar</button></dd>
+            </div>
+          </dl>
+          <p class="pago-aviso">Antes de transferir, verifica que la cuenta esté a nombre de <strong>Alaia Helena Esteban Sandoval</strong>. Es la única cuenta de Artemisa: si alguien te comparte otros datos, no transfieras y escríbenos a <strong>contacto@proyectartemisa.com</strong> o por Instagram a <strong>@artemisa.proyect</strong>.</p>
+          <p class="pago-nota">
+            Envía tu comprobante a
+            <a href="mailto:contacto@proyectartemisa.com?subject=Comprobante%20de%20donaci%C3%B3n">contacto@proyectartemisa.com</a>
+            <button type="button" class="pago-copiar" data-copiar="contacto@proyectartemisa.com">Copiar</button>
+            para sumar tu donación a la barra.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ============================================================
        SECTION: "PROPÓSITO" (Why we do this)
@@ -1037,7 +1119,7 @@
           <div class="lot-label">
             <div class="lot-title">Carrusel</div>
             <div class="lot-meta">Pastel seco y grafito · Alaia Esteban · Díptico, 2 paneles de 31 × 41 cm · Inspirado en: Ian</div>
-            <div class="lot-price"><span class="lot-price-label">Precio base</span><span class="lot-price-value">$4,000</span></div>
+            <div class="lot-price"><span class="lot-price-label">Precio base</span><span class="lot-price-value">$2,700</span></div>
           </div>
         </button>
         <button type="button" class="lot" data-lightbox>
@@ -1465,7 +1547,7 @@
             <div class="lot-title">Carrusel</div>
             <div class="lot-meta">Pastel seco y grafito · Alaia Esteban · Díptico, 2 paneles de 31 × 41 cm · Inspirado en: Ian</div>
             <div class="lot-quote">Caballos que se trepan unos sobre otros para alcanzar el cielo.</div><div class="lot-desc">Un díptico de horizonte amplio, en pastel seco y grafito: bajo un cielo de nubes suaves, sobre una tierra color ocre, un caballo blanco galopa solo. En el otro panel, una torre de caballos se sostiene en equilibrio imposible, como un carrusel que se quedó quieto, y un caballo oscuro escapa a todo galope. Carrusel tiene movimiento, calma y un toque de circo, y sus dos paneles se leen como una sola escena. Nace de un dibujo de Ian. Con el precio base más accesible de la colección, es la puerta de entrada ideal para un primer coleccionista.</div>
-            <div class="lot-price"><span class="lot-price-label">Precio base</span><span class="lot-price-value">$4,000</span></div>
+            <div class="lot-price"><span class="lot-price-label">Precio base</span><span class="lot-price-value">$2,700</span></div>
           </div>
         </button>
       </div>
@@ -1744,77 +1826,6 @@
         <a class="btn btn-ghost" href="subasta/reglamento/">Leer el reglamento</a>
       </div>
 
-      <!-- Donación abierta: stays open after the event. -->
-      <div class="donacion reveal">
-        <div class="eyebrow">otra forma de ayudar</div>
-        <h3>Donación abierta</h3>
-        <p>El evento ya pasó, pero la donación sigue abierta: los ajolotes de Axolotitlán necesitan alimento todo el año. Cada aportación cuenta.</p>
-
-        <!-- Milestone bar: every $2,000 = 1 week of food for the
-             axolotls; every 4 completed weeks are compacted into one
-             "Mes" badge. Drawn by the <script> at the end of the page.
-             WHERE THE NUMBERS COME FROM:
-               data-hoja       link to the published Google Sheet (CSV).
-                               Its column A holds the labels "Recaudado"
-                               and "Meta", column B the amounts. When it
-                               loads, it replaces the two numbers below.
-               data-recaudado  total raised so far (used if there's no Sheet)
-               data-meta       overall goal in pesos (used if there's no Sheet)
-               data-semana     pesos per milestone (one week of food) -->
-        <div class="meta-donacion" id="meta-donacion"
-             data-hoja="https://docs.google.com/spreadsheets/d/e/2PACX-1vSdboiYR33WDbmhteE9ZCCW3ZPhRzkfL3GI3JhumzcyXy7qrriTRbRHX81i8zH3E0F0yFxqGPCOK7jm/pub?output=csv"
-             data-recaudado="0"
-             data-meta="24000"
-             data-semana="2000">
-          <div class="md-head">
-            <span class="md-total"><strong class="md-recaudado">$0</strong> recaudados</span>
-            <span class="md-meta">Meta: <strong class="md-meta-num">$24,000</strong></span>
-          </div>
-          <div class="md-track" role="progressbar" aria-label="Semanas de alimento para los ajolotes" aria-valuemin="0"></div>
-          <p class="md-resumen" aria-live="polite"></p>
-          <p class="md-nota">Cada <strong>$2,000</strong> equivalen a <strong>una semana de alimento</strong> para los ajolotes de Axolotitlán. Cada 4 semanas completas se juntan en <strong>1 mes</strong>.</p>
-        </div>
-
-
-        <button type="button" class="btn btn-primary" data-open-modal="modal-transferencia">Donar</button>
-      </div>
-
-      <!-- POPUP: "Donar" — bank transfer details. Edit the rows below;
-           each "Copiar" button copies its data-copiar value. -->
-      <div class="artist-modal" id="modal-transferencia" hidden role="dialog" aria-modal="true" aria-labelledby="pago-titulo">
-        <div class="artist-modal-backdrop"></div>
-        <div class="artist-modal-panel pago-panel">
-          <button class="artist-modal-close" aria-label="Cerrar">✕</button>
-          <div class="eyebrow">donación por transferencia</div>
-          <h3 class="pago-titulo" id="pago-titulo">Haz tu donación</h3>
-          <p class="pago-intro">Dona la cantidad que quieras: cada $2,000 son una semana de alimento para los ajolotes. Transfiere a esta cuenta:</p>
-          <dl class="pago-datos">
-            <div class="pago-fila">
-              <dt>Banco</dt>
-              <dd><span class="pago-valor">BanBajío</span></dd>
-            </div>
-            <div class="pago-fila">
-              <dt>Titular</dt>
-              <dd><span class="pago-valor">ALAIA HELENA ESTEBAN SANDOVAL</span><button type="button" class="pago-copiar" data-copiar="ALAIA HELENA ESTEBAN SANDOVAL">Copiar</button></dd>
-            </div>
-            <div class="pago-fila">
-              <dt>CLABE</dt>
-              <dd><span class="pago-valor pago-num">030 180 90005022723 4</span><button type="button" class="pago-copiar" data-copiar="030180900050227234">Copiar</button></dd>
-            </div>
-            <div class="pago-fila">
-              <dt>Concepto</dt>
-              <dd><span class="pago-valor">Donación</span><button type="button" class="pago-copiar" data-copiar="Donación">Copiar</button></dd>
-            </div>
-          </dl>
-          <p class="pago-aviso">Antes de transferir, verifica que la cuenta esté a nombre de <strong>Alaia Helena Esteban Sandoval</strong>. Es la única cuenta de Artemisa: si alguien te comparte otros datos, no transfieras y escríbenos a <strong>contacto@proyectartemisa.com</strong> o por Instagram a <strong>@artemisa.proyect</strong>.</p>
-          <p class="pago-nota">
-            Envía tu comprobante a
-            <a href="mailto:contacto@proyectartemisa.com?subject=Comprobante%20de%20donaci%C3%B3n">contacto@proyectartemisa.com</a>
-            <button type="button" class="pago-copiar" data-copiar="contacto@proyectartemisa.com">Copiar</button>
-            para sumar tu donación a la barra.
-          </p>
-        </div>
-      </div>
 
     </div>
   </section>
