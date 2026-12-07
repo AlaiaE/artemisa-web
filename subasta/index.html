@@ -239,7 +239,7 @@ const pesos = n => '$' + Number(n).toLocaleString('es-MX');
 let estado = null, desfase = 0, loteActivo = null, previos = {};
 
 /* ---------- datos ---------- */
-const BASES = {'01':5000,'02':5000,'03':8000,'04':6000,'05':6000,'06':8000,'07':10000,'08':15000,'09':20000,'10':4000,'11':15000,'12':30000};
+const BASES = {'01':5000,'02':5000,'03':8000,'04':6000,'05':6000,'06':8000,'07':10000,'08':15000,'09':20000,'10':2700,'11':15000,'12':30000};
 async function rpc(fn, args){
   if (DEMO) return demoRpc(fn, args);
   if (SIN_CONFIG){   // todavía sin base de datos: muestra las obras con su precio base y «Próximamente»
